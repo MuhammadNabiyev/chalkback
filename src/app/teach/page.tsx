@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Camera, Trash2 } from "lucide-react";
+import { ArrowRight, Camera } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,7 +9,14 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SiteHeader, btn } from "@/components/ui";
 import { backend, useRequireTeacher } from "@/lib/client/backend";
 import { formatDate } from "@/lib/format";
-import { deleteQuiz, listQuizzes, listSessions, startSession, type QuizRow, type SessionRow } from "@/lib/client/data";
+import {
+  deleteQuiz,
+  listQuizzes,
+  listSessions,
+  startSession,
+  type QuizRow,
+  type SessionRow,
+} from "@/lib/client/data";
 
 const SOURCE_LABEL: Record<QuizRow["source"], string> = {
   photo: "From a photo",
@@ -70,7 +77,10 @@ export default function TeachHome() {
     return (
       <>
         <SiteHeader />
-        <p className="mx-auto max-w-6xl px-5 py-10 text-ink-2 sm:px-8" role="status">
+        <p
+          className="mx-auto max-w-[78rem] px-5 py-10 text-ink-2 sm:px-8"
+          role="status"
+        >
           Checking sign-in...
         </p>
       </>
@@ -82,14 +92,21 @@ export default function TeachHome() {
   return (
     <>
       <SiteHeader>
-        <span className="hidden text-[0.9375rem] text-ink-2 sm:inline">{teacher.user.email}</span>
+        <span className="hidden text-[0.9375rem] text-[#d4e1e6] sm:inline">
+          {teacher.user.email}
+        </span>
         <button type="button" onClick={signOut} className={btn("ghost")}>
           Sign out
         </button>
       </SiteHeader>
-      <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-4 sm:px-8">
+      <main
+        id="main"
+        className="mx-auto w-full max-w-[78rem] px-5 pb-24 pt-12 sm:px-8"
+      >
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.05] tracking-tight">Your lessons, {name.split(" ")[0]}.</h1>
+          <h1 className="font-display text-[3rem] sm:text-[4rem] font-bold leading-[1.05] tracking-tight">
+            Your lessons, {name.split(" ")[0]}.
+          </h1>
           <Link href="/teach/new" className={btn("red", "lg")}>
             <Camera size={22} strokeWidth={2.25} /> New quiz from paper
           </Link>
@@ -106,7 +123,10 @@ export default function TeachHome() {
           ) : quizzes.length === 0 ? (
             <div className="mt-4 max-w-xl border-y border-line py-8">
               <p className="text-[1.25rem] font-semibold">No quizzes yet.</p>
-              <p className="mt-1 text-ink-2">Take a photo of a worksheet you already have. Chalkback reads the questions and proposes an answer key for you to check.</p>
+              <p className="mt-1 text-ink-2">
+                Take a photo of a worksheet you already have. Chalkback reads
+                the questions and proposes an answer key for you to check.
+              </p>
               <Link href="/teach/new" className={btn("primary", "md", "mt-5")}>
                 Make the first one <ArrowRight size={18} strokeWidth={2.25} />
               </Link>
@@ -114,18 +134,31 @@ export default function TeachHome() {
           ) : (
             <ul className="mt-2 divide-y divide-line border-y border-line">
               {quizzes.map((q) => (
-                <li key={q.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
+                <li
+                  key={q.id}
+                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5"
+                >
                   <div className="min-w-0">
-                    <p className="truncate text-[1.25rem] font-semibold">{q.title}</p>
+                    <p className="break-words text-[1.25rem] font-semibold">
+                      {q.title}
+                    </p>
                     <p className="text-[0.9375rem] text-ink-2">
-                      <span className="tnum">{q.questions.length} questions</span> · {SOURCE_LABEL[q.source]} · edited {formatDate(q.updated_at)}
+                      <span className="tnum">
+                        {q.questions.length} questions
+                      </span>{" "}
+                      · {SOURCE_LABEL[q.source]} · edited{" "}
+                      {formatDate(q.updated_at)}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <ConfirmDialog
                       trigger={
-                        <button type="button" className={btn("ghost", "md", "text-ink-2")} aria-label={`Delete ${q.title}`}>
-                          <Trash2 size={20} strokeWidth={2} />
+                        <button
+                          type="button"
+                          className={btn("ghost", "md", "text-ink-2")}
+                          aria-label={`Delete ${q.title}`}
+                        >
+                          Delete
                         </button>
                       }
                       title="Delete this quiz?"
@@ -133,10 +166,18 @@ export default function TeachHome() {
                       confirmLabel="Delete quiz"
                       onConfirm={() => remove(q)}
                     />
-                    <Link href={`/teach/quiz/${q.id}`} className={btn("outline")}>
+                    <Link
+                      href={`/teach/quiz/${q.id}`}
+                      className={btn("outline")}
+                    >
                       Edit
                     </Link>
-                    <button type="button" className={btn("red")} disabled={starting === q.id || q.questions.length === 0} onClick={() => start(q)}>
+                    <button
+                      type="button"
+                      className={btn("red")}
+                      disabled={starting === q.id || q.questions.length === 0}
+                      onClick={() => start(q)}
+                    >
                       {starting === q.id ? "Starting..." : "Start session"}
                     </button>
                   </div>
@@ -147,23 +188,49 @@ export default function TeachHome() {
         </section>
 
         <section className="mt-14" aria-labelledby="sessions-h">
-          <h2 id="sessions-h" className="text-[1.5rem] font-bold tracking-tight">
+          <h2
+            id="sessions-h"
+            className="text-[1.5rem] font-bold tracking-tight"
+          >
             Recent sessions
           </h2>
           {sessions === null ? null : sessions.length === 0 ? (
-            <p className="mt-3 text-ink-2">Sessions you run appear here, with their printable summary.</p>
+            <p className="mt-3 text-ink-2">
+              Sessions you run appear here, with their printable summary.
+            </p>
           ) : (
             <ul className="mt-2 divide-y divide-line border-y border-line">
               {sessions.map((s) => (
-                <li key={s.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+                <li
+                  key={s.id}
+                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4"
+                >
                   <div className="min-w-0">
-                    <p className="truncate text-[1.125rem] font-semibold">{s.title}</p>
+                    <p className="break-words text-[1.125rem] font-semibold">
+                      {s.title}
+                    </p>
                     <p className="text-[0.9375rem] text-ink-2">
-                      <span className="tnum">{formatDate(s.started_at)}</span> · code <span className="font-bold tracking-widest text-ink">{s.code}</span> ·{" "}
-                      {s.status === "live" ? <strong className="text-red-deep">live now</strong> : "ended"}
+                      <span className="tnum">{formatDate(s.started_at)}</span> ·
+                      code{" "}
+                      <span className="font-bold tracking-widest text-ink">
+                        {s.code}
+                      </span>{" "}
+                      ·{" "}
+                      {s.status === "live" ? (
+                        <strong className="text-red-deep">live now</strong>
+                      ) : (
+                        "ended"
+                      )}
                     </p>
                   </div>
-                  <Link href={s.status === "live" ? `/teach/live/${s.id}` : `/teach/live/${s.id}/summary`} className={btn("outline")}>
+                  <Link
+                    href={
+                      s.status === "live"
+                        ? `/teach/live/${s.id}`
+                        : `/teach/live/${s.id}/summary`
+                    }
+                    className={btn("outline")}
+                  >
                     {s.status === "live" ? "Open the board" : "Open summary"}
                   </Link>
                 </li>

@@ -1,7 +1,7 @@
 /**
  * The student page, as one self-contained HTML document: no framework, no
  * webfonts, no images, no build step. It is served by a route handler so the
- * browser downloads about 6 KB (about 2.5 KB gzipped) and nothing else, which
+ * browser downloads about 8.5 KB before compression and nothing else, which
  * is what a 3G connection and an old Android Chrome need. The script is plain
  * ES5 (var, XMLHttpRequest, no arrow functions) for the same reason.
  *
@@ -11,33 +11,7 @@
 export const STUDENT_PAGE_VERSION = "1";
 
 const CSS = `
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#f0f3f4;color:#14161a;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800;font-size:17px;letter-spacing:-.01em}
-header b{background:linear-gradient(transparent 58%,#e3ee45 58%);padding:0 2px}
-#st{font-size:13px;font-weight:600;color:#4b505a}
-#st.off{color:#a8200f}
-main{max-width:30rem;margin:0 auto;padding:6px 18px 40px}
-h1{font-size:26px;line-height:1.2;margin:18px 0 20px;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
-p{margin:0 0 14px}
-.sub{color:#4b505a}
-label{display:block;font-weight:700;margin:0 0 6px;font-size:16px}
-input{width:100%;font:inherit;font-size:20px;padding:13px 14px;border:2px solid #14161a;border-radius:10px;background:#fff;color:#14161a;margin:0 0 16px}
-input.code{font-size:34px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;text-align:center;padding-left:.3em}
-input:focus,button:focus{outline:3px solid #d8321f;outline-offset:2px}
-h1:focus{outline:0}
-button{display:block;width:100%;font:inherit;font-weight:800;text-align:left;cursor:pointer;border-radius:10px;border:2px solid #14161a;background:#fff;color:#14161a;padding:14px;min-height:58px;margin:0 0 12px;-webkit-tap-highlight-color:transparent}
-button:active{background:#e3ee45}
-button.go{background:#d8321f;border-color:#d8321f;color:#fff;text-align:center;font-size:19px}
-button.go:active{background:#b02616}
-.ch{display:flex;align-items:center;gap:14px}
-.ch i{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:#e3ee45;font-style:normal;font-weight:800}
-.ch span{overflow-wrap:anywhere;font-weight:700}
-.bar{height:8px;background:#d5dce0;border-radius:4px;overflow:hidden;margin:2px 0 0}
-.bar div{height:100%;background:#14161a;transition:width .25s}
-.err{color:#a8200f;font-weight:700;margin:-6px 0 14px}
-.big{font-size:56px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:#edf2f3}body{margin:0;background:#edf2f3;color:#142f3b;font:16px/1.5 Verdana,Arial,sans-serif}::selection{background:#d5ed76;color:#142f3b}header{background:#142f3b;color:white;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}header b{text-transform:lowercase;font-size:24px;letter-spacing:-.03em}header b:after{content:'.';color:#d5ed76}#st{font-size:13px;color:#d4e1e6}#st.off{color:#d5ed76}main{max-width:480px;margin:48px auto;padding:0 24px 40px}h1{font-size:36px;letter-spacing:-.025em;line-height:1.14;margin:0 0 20px;overflow-wrap:anywhere}p{margin:0 0 24px}.sub{color:#4c626b;font-size:14px}label{display:block;font-weight:700;font-size:14px;margin:24px 0 8px}input{font:inherit;width:100%;min-height:52px;border:1px solid #4c626b;border-radius:4px;padding:12px;color:#142f3b;background:white;caret-color:#142f3b}input::placeholder{color:#4c626b;opacity:1}input.code{font-size:28px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}input:focus,button:focus-visible{outline:3px solid #006a8a;outline-offset:4px}h1:focus{outline:0}button{font:700 16px/1.5 Verdana,Arial,sans-serif;min-height:52px;width:100%;padding:14px 20px;border:1px solid #4c626b;border-radius:4px;background:white;color:#142f3b;cursor:pointer;margin-top:24px;touch-action:manipulation}button:hover{background:#edf2f3}button:disabled{background:#b5c4c9;color:#142f3b;cursor:wait}button.go{background:#142f3b;color:white;border-color:#142f3b}button.go:hover{background:#294b5b}.ch{display:flex;align-items:center;gap:16px;min-height:60px;margin:12px 0;padding:14px 16px;text-align:left;font-size:18px;font-weight:400}.ch:active{background:#d5ed76;border-color:#142f3b}.ch i{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid #4c626b;border-radius:50%;font-style:normal;font-size:12px}.ch span{overflow-wrap:anywhere}.bar{height:4px;background:#b5c4c9;margin:16px 0 32px}.bar div{height:100%;background:#142f3b}.err{color:#994522;font-weight:700;margin:16px 0}.big{font-size:56px;font-weight:700;letter-spacing:-.025em;margin:6px 0}@media(max-width:600px){main{margin:32px auto}h1{font-size:32px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 `;
 
 const JS = `
@@ -112,7 +86,7 @@ export function studentHtml(): string {
   return (
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="theme-color" content="#f0f3f4"><meta name="robots" content="noindex">' +
+    '<meta name="theme-color" content="#142f3b"><meta name="robots" content="noindex">' +
     "<title>Join your class - Chalkback</title>" +
     `<style>${CSS.replace(/\n/g, "")}</style></head><body>` +
     '<header><b>Chalkback</b><span id="st" role="status" aria-live="polite"></span></header>' +

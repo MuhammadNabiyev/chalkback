@@ -33,7 +33,10 @@ export default function DemoPage() {
   // The simulated clock: it stops moving once nothing more can happen.
   useEffect(() => {
     if (ended) return;
-    const t = setInterval(() => setElapsed((e) => Math.min(e + 500, SIMULATION_LENGTH_MS)), 500);
+    const t = setInterval(
+      () => setElapsed((e) => Math.min(e + 500, SIMULATION_LENGTH_MS)),
+      500,
+    );
     return () => clearInterval(t);
   }, [ended]);
 
@@ -47,7 +50,12 @@ export default function DemoPage() {
         const res = await fetch("/api/demo/state", { cache: "no-store" });
         if (res.ok && alive) {
           const body = (await res.json()) as Real;
-          setReal((prev) => (prev.participants.length === body.participants.length && prev.answers.length === body.answers.length ? prev : body));
+          setReal((prev) =>
+            prev.participants.length === body.participants.length &&
+            prev.answers.length === body.answers.length
+              ? prev
+              : body,
+          );
         }
       } catch {
         /* the simulated class keeps working offline */
@@ -69,9 +77,18 @@ export default function DemoPage() {
     };
   }, [ended]);
 
-  const sim = useMemo(() => simulateClass({ questions: SAMPLE_EN.questions, elapsedMs: elapsed }), [elapsed]);
-  const participants = useMemo(() => [...real.participants, ...sim.participants], [real.participants, sim.participants]);
-  const answers = useMemo(() => [...real.answers, ...sim.answers], [real.answers, sim.answers]);
+  const sim = useMemo(
+    () => simulateClass({ questions: SAMPLE_EN.questions, elapsedMs: elapsed }),
+    [elapsed],
+  );
+  const participants = useMemo(
+    () => [...real.participants, ...sim.participants],
+    [real.participants, sim.participants],
+  );
+  const answers = useMemo(
+    () => [...real.answers, ...sim.answers],
+    [real.answers, sim.answers],
+  );
 
   function restart() {
     setElapsed(START_AT);
@@ -79,9 +96,11 @@ export default function DemoPage() {
   }
 
   const notice = (
-    <p role="note" className="max-w-[72ch] rounded-lg bg-hi px-4 py-3 text-ink">
-      <strong>Demo mode.</strong> The students on this board are simulated and answer on their own schedule. Scan the QR code, or open the page and type{" "}
-      <strong>{DEMO_CODE}</strong>, to join as a real student: your answers appear here too.
+    <p role="note" className="demo-notice">
+      <strong>Demo mode.</strong> The students on this board are simulated and
+      answer on their own schedule. Scan the QR code, or open the page and type{" "}
+      <strong>{DEMO_CODE}</strong>, to join as a real student: your answers
+      appear here too.
     </p>
   );
 
@@ -117,7 +136,13 @@ export default function DemoPage() {
           notice={notice}
           actions={
             <>
-              <button type="button" className={btn("outline")} onClick={() => setElapsed((e) => Math.min(e + 30_000, SIMULATION_LENGTH_MS))}>
+              <button
+                type="button"
+                className={btn("outline")}
+                onClick={() =>
+                  setElapsed((e) => Math.min(e + 30_000, SIMULATION_LENGTH_MS))
+                }
+              >
                 <FastForward size={18} strokeWidth={2.25} /> Skip ahead 30 s
               </button>
               <button type="button" className={btn("ghost")} onClick={restart}>
@@ -132,6 +157,7 @@ export default function DemoPage() {
                 title="End the demo session?"
                 description="You will get the printable class summary, the same page a teacher gets at the end of a real lesson."
                 confirmLabel="End session"
+                cancelLabel="Keep class open"
                 tone="red"
                 onConfirm={() => {
                   setEndedOn(formatDate(new Date().toISOString()));

@@ -17,7 +17,9 @@ export default function LivePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const teacher = useRequireTeacher();
-  const [session, setSession] = useState<SessionRow | null | undefined>(undefined);
+  const [session, setSession] = useState<SessionRow | null | undefined>(
+    undefined,
+  );
   const origin = useOrigin();
   const [copied, setCopied] = useState(false);
 
@@ -32,7 +34,13 @@ export default function LivePage() {
   }, [teacher.status, id]);
 
   const live = session?.status === "live";
-  const { participants, answers, error, loaded } = useClassPoll(id, session !== undefined && session !== null && teacher.status === "in" && live);
+  const { participants, answers, error, loaded } = useClassPoll(
+    id,
+    session !== undefined &&
+      session !== null &&
+      teacher.status === "in" &&
+      live,
+  );
 
   async function end() {
     try {
@@ -58,7 +66,10 @@ export default function LivePage() {
     return (
       <>
         <SiteHeader />
-        <p className="mx-auto max-w-6xl px-5 py-10 text-ink-2 sm:px-8" role="status">
+        <p
+          className="mx-auto max-w-6xl px-5 py-10 text-ink-2 sm:px-8"
+          role="status"
+        >
           Loading the board...
         </p>
       </>
@@ -70,7 +81,9 @@ export default function LivePage() {
       <>
         <SiteHeader />
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-          <h1 className="font-display text-[2.5rem] font-bold leading-tight tracking-tight">That session is not here.</h1>
+          <h1 className="font-display text-[2.5rem] font-bold leading-tight tracking-tight">
+            That session is not here.
+          </h1>
           <p className="mt-2 text-ink-2">It may belong to another account.</p>
           <Link href="/teach" className={btn("primary", "md", "mt-5")}>
             Back to my lessons
@@ -98,8 +111,12 @@ export default function LivePage() {
         ended={!live}
         notice={
           error && live ? (
-            <p role="alert" className="rounded-lg bg-red-tint px-4 py-3 font-semibold text-red-deep">
-              The board lost the connection and is still trying. Students keep answering meanwhile. ({error})
+            <p
+              role="alert"
+              className="rounded-lg bg-red-tint px-4 py-3 font-semibold text-red-deep"
+            >
+              The board lost the connection and is still trying. Students keep
+              answering meanwhile. ({error})
             </p>
           ) : !loaded ? (
             <p className="text-ink-2" role="status">
@@ -111,7 +128,12 @@ export default function LivePage() {
           live ? (
             <>
               <button type="button" className={btn("outline")} onClick={copy}>
-                {copied ? <Check size={18} strokeWidth={2.5} /> : <Copy size={18} strokeWidth={2.25} />} {copied ? "Copied" : "Copy join link"}
+                {copied ? (
+                  <Check size={18} strokeWidth={2.5} />
+                ) : (
+                  <Copy size={18} strokeWidth={2.25} />
+                )}{" "}
+                {copied ? "Copied" : "Copy join link"}
               </button>
               <ConfirmDialog
                 trigger={
@@ -122,6 +144,7 @@ export default function LivePage() {
                 title="End this session?"
                 description="Students will no longer be able to answer. You will get a printable summary of the class."
                 confirmLabel="End session"
+                cancelLabel="Keep class open"
                 onConfirm={end}
               />
             </>
