@@ -51,3 +51,12 @@ next-env.d.ts
 /graft/
 /cache/
 *.log
+
+# local agent tooling
+.ignore
+.mcp.json
+AGENTS.md
+/graft/
+.claude/
+.impeccable/
+.playwright-mcp/
