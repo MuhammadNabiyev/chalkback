@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Chalkback: the marking pen. Tokens are documented in DESIGN.md. */
+:root {
+  --ink: #15171c;
+  --ink-2: #4a4f5a;
+  --paper: #f0f3f4;
+  --paper-2: #e2e7ea;
+  --line: #cdd4d8;
+  --red: #d8321f;
+  --red-deep: #a8200f;
+  --red-tint: #fbe4df;
+  --hi: #e3ee45;
+  --ok: #1e7b55;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-tint: var(--red-tint);
+  --color-hi: var(--hi);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-literata), Georgia, serif;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  min-height: 100dvh;
+}
+
+/* Browser surfaces that belong to the design, not to the browser. */
+::selection {
+  background: var(--hi);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input,
+textarea {
+  caret-color: var(--red);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b707a;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The highlighter swipe: a hard-edged marker stroke behind text. */
+.swipe {
+  background: linear-gradient(transparent 58%, var(--hi) 58%, var(--hi) 92%, transparent 92%);
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+html {
+  scrollbar-color: var(--line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Printable class summary: ink on white, no chrome. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "chalkback",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Chalkback",
+      // Teachers sign in with email and password. Students never have accounts.
+      "emailAndPassword": { "enabled": true }
+    }
+  }
+}
