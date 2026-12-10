@@ -1,0 +1,21 @@
+Chalkback was made for the AWS Amplify Your Ideas competition, in social good. A teacher in a regional school in Azerbaijan has thirty worksheets to mark tonight. The class has already moved on before the teacher learns what they missed.
+
+Chalkback starts with the worksheet the teacher already has. Here is our sample worksheet. After a photo upload comes the extraction step. Bedrock is blocked on this account. The fallback is labelled Sample extraction. This is not live AI reading.
+
+The teacher reviews the questions and proposed answer key before saving. Both stay editable. The teacher decides what the class will answer.
+
+This is the real app, running at chalkback dot amplify dot app. The demo class is simulated and clearly labelled. On a phone, students enter DEMO and their first name. No student account is needed.
+
+The board shows percent correct for each question and the most common wrong answer. Reteach first brings the weakest question to the top, while everyone is still in the room.
+
+End the lesson for a printable class summary, keeping question results and what to revisit next time.
+
+AWS Amplify Gen three brings hosting and backend into one deploy command. Managed Postgres uses row level security to separate teachers. Teachers use Amplify sign in. Students need no accounts.
+
+The Bedrock integration runs on the server, with no keys in the browser. Nova Lite is configured, but account access is still blocked.
+
+Chalkback was built with the aws amplify skill from the AWS Agent Toolkit. These are its installed header and version three metadata. The README records how its guidance shaped the build.
+
+The README estimates hosting, sign in and Postgres as free within Basic plan limits. Idle backends pause after seven days. Nova Lite is estimated at half a dollar per thousand worksheets, once enabled.
+
+Try chalkback dot amplify dot app. Find the code on GitHub, Muhammad Nabiyev slash chalkback. Built for AWS Amplify Your Ideas.

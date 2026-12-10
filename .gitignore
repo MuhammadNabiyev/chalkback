@@ -60,3 +60,7 @@ AGENTS.md
 .claude/
 .impeccable/
 .playwright-mcp/
+
+# demo video build output (scripts live in video/)
+/video-out/
+/video/__pycache__/
