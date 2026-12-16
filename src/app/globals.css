@@ -1655,7 +1655,11 @@
     height: auto;
   }
   .join-address {
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+  }
+  .join-address .join-host,
+  .join-address .join-path {
+    white-space: nowrap;
   }
   .live-main .reteach .equation {
     max-width: none;

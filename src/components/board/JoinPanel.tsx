@@ -12,6 +12,9 @@ export function JoinPanel({
   compact?: boolean;
 }) {
   const display = joinUrl.replace(/^https?:\/\//, "");
+  const slash = display.indexOf("/");
+  const host = slash === -1 ? display : display.slice(0, slash);
+  const path = slash === -1 ? "" : display.slice(slash);
   return (
     <section
       className={clsx("join-block", compact && "compact")}
@@ -25,7 +28,12 @@ export function JoinPanel({
         {code}
       </div>
       <p className="join-address">
-        <a href={joinUrl}>{display}</a>
+        {/* Break only between host and path, never inside a word. */}
+        <a href={joinUrl}>
+          <span className="join-host">{host}</span>
+          <wbr />
+          <span className="join-path">{path}</span>
+        </a>
       </p>
       <Qr
         value={qrUrl}
