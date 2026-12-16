@@ -1,0 +1,57 @@
+[
+  {
+    "id": "intro",
+    "scene": "Feedback during the lesson",
+    "say": "Chalkback is a classroom feedback tool, made for AWS Amplify Your Ideas. A worksheet can show where pupils need help, while the lesson is still happening."
+  },
+  {
+    "id": "upload",
+    "scene": "Start with a worksheet",
+    "say": "The teacher signs in and chooses a phone photo of a fractions worksheet on the upload screen. There is no quiz to type from scratch."
+  },
+  {
+    "id": "extraction",
+    "scene": "From photo to questions",
+    "say": "Amazon Bedrock with Nova Lite reads the photo and proposes questions and an answer key. Eight questions are ready for review. The teacher checks the proposed key before the class sees it."
+  },
+  {
+    "id": "review",
+    "scene": "Check the answer key",
+    "say": "The review screen keeps the questions and answer key editable. Here, the teacher changes the wording of the first question and checks that three quarters is selected. Short answers can have several accepted forms."
+  },
+  {
+    "id": "start",
+    "scene": "Open the live board",
+    "say": "Save the quiz and start a session. The projector board gives this lesson its own four letter code. It begins with an empty class, ready for students to join."
+  },
+  {
+    "id": "join",
+    "scene": "Join on a phone",
+    "say": "On a phone, a student enters that code and a first name. No student account is needed. In this recording, six demo students join from phone sized browsers."
+  },
+  {
+    "id": "answer",
+    "scene": "Answer at your own pace",
+    "say": "Students answer one question at a time. Choices are large enough to tap, and short answers use a simple text field. Each response is sent back to the same live lesson."
+  },
+  {
+    "id": "results",
+    "scene": "Decide what to teach again",
+    "say": "Now the board shows the class results: percent correct for each question, and the most common wrong answer. Reteach first points to the weakest question. Here, confusing one quarter with three quarters gives the teacher something specific to explain again."
+  },
+  {
+    "id": "summary",
+    "scene": "Keep the class summary",
+    "say": "The teacher ends the lesson and opens a printable summary. It keeps the question results and the suggested focus for next time. The same class evidence is ready to print or save as a PDF."
+  },
+  {
+    "id": "architecture",
+    "scene": "How it is built",
+    "say": "Chalkback runs on AWS Amplify Gen three: one deploy for hosting, managed Postgres and sign in. This is the real project configuration. Row level security ties every lesson to its teacher, and student answers go through server routes. It was built with the aws amplify skill from the AWS Agent Toolkit."
+  },
+  {
+    "id": "close",
+    "scene": "Chalkback",
+    "say": "Less time waiting for marking, and a clearer next step. Explore the public demo at chalkback dot amplify dot app. Chalkback, built for AWS Amplify Your Ideas."
+  }
+]

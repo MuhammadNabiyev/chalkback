@@ -20,7 +20,9 @@ VOICE = sys.argv[1] if len(sys.argv) > 1 else "en-GB-RyanNeural"
 OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "video-out" / "narration"
 RATE = "-4%"
 
-lines = json.loads((HERE / "narration.json").read_text(encoding="utf-8"))
+lines = json.loads((pathlib.Path(sys.argv[4]) if len(sys.argv)>4 else HERE / "narration.json").read_text(encoding="utf-8"))
+if len(sys.argv)>3:
+    lines=[line for line in lines if line['id'] in sys.argv[3].split(',')]
 OUT.mkdir(parents=True, exist_ok=True)
 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -47,7 +49,7 @@ async def one(line, durations):
 
 
 async def main():
-    durations = {}
+    durations = json.loads((OUT/'durations.json').read_text()) if (OUT/'durations.json').exists() else {}
     for line in lines:
         await one(line, durations)
     (OUT / "durations.json").write_text(json.dumps(durations, indent=2), encoding="utf-8")
